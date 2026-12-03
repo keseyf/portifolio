@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import PosterTitle from '../components/PosterTitle'
 import { BRAND } from '../data/brand'
@@ -26,7 +27,7 @@ export default function Home() {
 
   return (
     <section className={`poster${impact ? ' is-impact' : ''}`}>
-      {impact && <div className="impact-flash" aria-hidden />}
+      {impact && createPortal(<div className="impact-flash" aria-hidden />, document.body)}
 
       <p {...before(100, 'poster__tagline')}>
         “Every project has a body count

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 
 interface Props {
   open: boolean
@@ -14,12 +15,19 @@ export default function DevPopup({ open, onClose, section }: Props) {
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
   }, [open, onClose])
 
   if (!open) return null
 
-  return (
+  // Portal no <body>: o <main> tem animação com transform, o que prenderia o
+  // `position: fixed` dentro dele (era isso que jogava o pop-up lá pra baixo no mobile).
+  return createPortal(
     <div className="modal" onClick={onClose}>
       <div
         role="dialog"
@@ -42,8 +50,9 @@ export default function DevPopup({ open, onClose, section }: Props) {
 
         <div className="modal__bar" />
 
-        <p className="t-label modal__hint">esc ou clique fora para fechar</p>
+        <p className="t-label modal__hint">toque fora ou no X para fechar</p>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

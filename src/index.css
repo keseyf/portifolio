@@ -15,8 +15,9 @@
   --red-deep: #c40d02;   /* sombra/vinheta */
   --red-hot: #ff3b1f;    /* realce */
   --ink: #0b0000;        /* preto de tinta, levemente quente */
-  --ink-soft: rgba(11, 0, 0, 0.62);
-  --ink-faint: rgba(11, 0, 0, 0.28);
+  --ink-soft: rgba(11, 0, 0, 0.84);
+  --ink-faint: rgba(11, 0, 0, 0.32);
+  --on-ink: #ff4a2e;     /* vermelho mais claro para texto sobre preto */
   --line: rgba(11, 0, 0, 0.85);
 
   --f-poster: 'Archivo Black', 'Anton', Impact, sans-serif;
@@ -138,7 +139,7 @@ button {
   height: 100%;
   overflow: visible;
   filter: blur(18px);
-  opacity: 0.55;
+  opacity: 0.42;
   animation: figure-breathe 7s ease-in-out infinite;
   transform-origin: 50% 100%;
 }
@@ -147,11 +148,11 @@ button {
   0%,
   100% {
     transform: scale(1, 1);
-    opacity: 0.5;
+    opacity: 0.38;
   }
   50% {
     transform: scale(1.012, 1.02);
-    opacity: 0.62;
+    opacity: 0.48;
   }
 }
 
@@ -161,7 +162,7 @@ button {
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.32;
+  opacity: 0.2;
   mix-blend-mode: multiply;
   background-size: 220px 220px;
   animation: grain-jitter 0.9s steps(6) infinite;
@@ -321,7 +322,6 @@ button {
   letter-spacing: 0.005em;
   text-transform: uppercase;
   color: var(--ink);
-  filter: url(#ink-rough);
 }
 
 .poster__tagline small {
@@ -1098,8 +1098,8 @@ a.social:hover {
 
 .modal__title {
   margin: 18px 0 0;
-  font-size: clamp(24px, 6.4vw, 34px);
-  overflow-wrap: anywhere;
+  font-size: clamp(18px, 5.6vw, 34px);
+  white-space: nowrap;
   animation: glitch 2.8s steps(1) infinite;
 }
 
@@ -1253,4 +1253,66 @@ a.social:hover {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Legibilidade: textos pequenos maiores, mais escuros e com
+   menos espaçamento; vermelho mais claro quando o fundo é preto.
+   ───────────────────────────────────────────────────────────── */
+
+.t-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.poster__tagline small { font-size: 12px; letter-spacing: 0.06em; }
+.poster__billing { font-size: clamp(13px, 1.6vw, 21px); }
+.poster__credit { font-size: clamp(13px, 1.7vw, 22px); }
+.rating__mark i { font-size: 9px; }
+.rating__text { font-size: 12px; }
+
+.page-head__lead { font-size: 18px; line-height: 1.5; }
+
+.status { font-size: 11px; letter-spacing: 0.12em; }
+.status--live { color: var(--on-ink); }
+.case__role { font-size: 14px; }
+.case__desc { font-size: 17px; line-height: 1.6; }
+.case__points {
+  font-family: var(--f-credit);
+  font-weight: 500;
+  font-size: 15px;
+}
+.case__stack li { font-size: 12px; font-weight: 700; }
+.case__cta { color: var(--on-ink); font-size: 14px; }
+
+.viewer__bar { font-size: 11px; color: var(--on-ink); }
+.viewer__wait { color: var(--on-ink); font-size: 12px; letter-spacing: 0.2em; }
+
+.chip-btn { font-size: 13px; }
+.chip-btn small,
+.wallet button small { opacity: 0.8; font-size: 11px; }
+.chip-btn:hover,
+.wallet button:hover,
+a.social:hover { color: var(--on-ink); }
+.social__handle { font-size: 13px; opacity: 0.85; }
+.wallet__name small { font-size: 11px; letter-spacing: 0.12em; }
+.wallet button { font-size: 12px; }
+
+.tape span { font-size: 11px; font-weight: 700; }
+.modal__text { font-size: 16px; line-height: 1.5; }
+
+.site-footer { font-size: 12px; letter-spacing: 0.12em; color: var(--ink); }
+.caret { background: var(--ink); }
+
+.nav-link { color: var(--ink); }
+.nav-link:not(.active):not(:hover) { opacity: 0.78; }
+
+@media (max-width: 640px) {
+  .case__desc { font-size: 16px; }
+  .case__points { font-size: 14px; }
+  .page-head__lead { font-size: 16px; }
+  .rating__text { font-size: 11px; }
+  .modal__card { padding: 40px 22px 26px; box-shadow: 8px 8px 0 var(--ink); }
 }
