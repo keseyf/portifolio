@@ -1,53 +1,75 @@
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useBlog } from '../BlogContext'
+import PosterTitle from '../components/PosterTitle'
+import { BRAND } from '../data/brand'
 
-const TITLE = 'IWARDEAN'
-const linkCls = 'transition-colors duration-200 hover:text-white'
+// entra antes do título
+const before = (ms: number, cls = '') => ({
+  className: `${cls} fx-delay`.trim(),
+  style: { animationDelay: `${ms}ms` },
+})
+
+// só entra depois do impacto do título
+const after = (ms: number, cls = '') => ({
+  className: `${cls} after-impact`.trim(),
+  style: { ['--d' as string]: `${ms}ms` },
+})
 
 export default function Home() {
-  const { show } = useBlog()
+  const [impact, setImpact] = useState(false)
+
+  const onImpact = useCallback(() => {
+    setImpact(true)
+    // avisa o fundo (a silhueta dá um tranco)
+    window.dispatchEvent(new Event('psy:impact'))
+  }, [])
 
   return (
-    <section className="flex flex-1 flex-col items-center justify-center px-4 text-center">
-      <h1
-        aria-label="iwardean"
-        className="glow whitespace-nowrap font-display text-[8.5vw] font-extrabold uppercase leading-none tracking-[0.02em] text-white"
-      >
-        {TITLE.split('').map((letter, i) => (
-          <span
-            key={i}
-            aria-hidden
-            className="inline-block animate-letter-in"
-            style={{ animationDelay: `${i * 90}ms` }}
-          >
-            {letter}
-          </span>
-        ))}
-      </h1>
+    <section className={`poster${impact ? ' is-impact' : ''}`}>
+      {impact && <div className="impact-flash" aria-hidden />}
 
-      <div className="mt-14 flex items-center gap-3 animate-fade-up" style={{ animationDelay: '900ms' }}>
-        <span className="h-px w-12 bg-gradient-to-r from-transparent to-accent/70" />
-        <span className="h-1 w-1 rounded-full bg-accent shadow-[0_0_10px_#00ff66]" />
-        <span className="h-px w-12 bg-gradient-to-l from-transparent to-accent/70" />
+      <p {...before(100, 'poster__tagline')}>
+        “Every project has a body count
+        <br />
+        of bugs nobody will ever find.”
+        <small>— the developer</small>
+      </p>
+
+      <div {...before(300, 'poster__billing t-credit')}>
+        <span>Developer</span>
+        <span>and</span>
+        <span>Designer</span>
       </div>
 
-      <nav
-        className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-3 text-xs tracking-widest text-neutral-400 animate-fade-up"
-        style={{ animationDelay: '1100ms' }}
-      >
-        <Link to="/videos" className={linkCls}>
-          videos
+      <PosterTitle text={BRAND} onImpact={onImpact} />
+
+      <p {...after(250, 't-credit poster__credit')}>Written, designed and developed by Felipe</p>
+
+      <nav {...after(450, 'poster__nav')}>
+        <Link to="/projects" className="nav-link">
+          Projects
         </Link>
-        <Link to="/projects" className={linkCls}>
-          projects
+        <Link to="/videos" className="nav-link">
+          Videos
         </Link>
-        <button type="button" onClick={show} className={linkCls}>
-          blog
-        </button>
-        <Link to="/about" className={linkCls}>
-          about
+        <Link to="/about" className="nav-link">
+          About
         </Link>
       </nav>
+
+      <div {...after(650, 'rating')}>
+        <div className="rating__mark">
+          <i>Rated</i>
+          <b>Ψ</b>
+        </div>
+        <div className="rating__text">
+          For late nights, disturbing deadlines
+          <br />
+          and some strong javascript
+        </div>
+      </div>
+
+      <span {...after(800, 'poster__studio')}>PSY</span>
     </section>
   )
 }

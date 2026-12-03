@@ -2,45 +2,85 @@ export type ProjectStatus = 'live' | 'wip' | 'coming soon'
 
 export interface Project {
   title: string
+  /** Ano(s) do projeto, exibido no topo do card */
+  year: string
+  /** Tipo de projeto, em uma linha curta */
+  kind: string
   description: string
+  /** Destaques técnicos (2 a 4 itens curtos) */
+  highlights: string[]
   status: ProjectStatus
   tech: string[]
   url?: string
+  /**
+   * Opcional: imagem de preview (ex.: '/previews/pipizza.jpg' dentro de public/).
+   * Sem ela, o visualizer carrega o próprio site num iframe em miniatura.
+   * Use imagem se algum site bloquear iframe ou ficar pesado demais.
+   */
+  preview?: string
 }
 
 // Edite/adicione seus projetos aqui, na ordem em que devem aparecer.
-// Se tiver `url`, o item vira link.
+// Se tiver `url`, aparece o botão de acesso e o preview ao vivo.
 export const projects: Project[] = [
   {
-    title: 'Pipizza',
+    title: 'Zuuuno Store',
+    year: '2025',
+    kind: 'E-commerce · Painel administrativo',
     description:
-      'Meu primeiro site feito profissionalmente em HTML, CSS e JS. Fiz em 2023 e, em 2025, voltei nele e adicionei a funcionalidade de carrinho (sem checkout). Foi o projeto que mais me orgulhei e sinto que foi um dos melhores, mesmo sendo só para testar minhas habilidades com as tecnologias.',
+      'Plataforma de revenda de serviços para redes sociais, em produção. Inclui painel administrativo para gestão do catálogo e automações em Python que agilizam o cadastro de serviços e produtos e a atualização de preços.',
+    highlights: [
+      'Painel administrativo para gestão de produtos e serviços',
+      'Scripts em Python para cadastro em lote e atualização de preços',
+      'Aplicação em produção com banco MySQL via Prisma',
+    ],
     status: 'live',
-    tech: ['html', 'css', 'js'],
-    url: 'https://pipizza.vercel.app/',
-  },
-  {
-    title: 'Ópera Rio',
-    description:
-      'Saltando para 2025, depois de treinar diversas tecnologias, criei este site para um concurso da Dell sobre criar uma empresa fictícia que pudesse dar lucro no futuro. Esse projeto é especial pra mim porque fiz em menos de 4 dias, completamente sozinho, além da funcionalidade de doação, que ficou bem legal.',
-    status: 'live',
-    tech: ['react', 'vite', 'mysql', 'prisma', 'typescript', 'tailwindcss'],
-    url: 'https://opera-rio.vercel.app/',
+    tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'css', 'python'],
+    url: 'https://zuuunostore.vercel.app/',
   },
   {
     title: 'Família Imports',
+    year: '2025',
+    kind: 'Loja de vestuário · Gestão de pedidos',
     description:
-      'Aplicativo de vendas de roupas, com painel admin completo: criação de pedidos e produtos, exclusão, edição e mais.',
+      'Aplicação de vendas de roupas com painel administrativo completo, cobrindo todo o ciclo de pedidos e produtos: criação, edição e exclusão, com dados persistidos em banco relacional.',
+    highlights: [
+      'CRUD completo de produtos e pedidos',
+      'Área administrativa separada da vitrine',
+      'Stack tipada de ponta a ponta com TypeScript e Prisma',
+    ],
     status: 'live',
-    tech: ['react', 'vite', 'mysql', 'prisma', 'typescript', 'tailwindcss'],
+    tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'tailwindcss'],
     url: 'https://familiaimports.vercel.app/',
   },
   {
-    title: 'Zuuuno Store',
+    title: 'Ópera Rio',
+    year: '2025',
+    kind: 'Concurso Dell · Empresa fictícia',
     description:
-      'Meu site mais profissional até o momento. Revenda de serviços sociais com painel administrativo e scripts locais que ajudam na criação de serviços e produtos, além da alteração de preços feita em Python, rodando em produção.',
+      'Site institucional de uma empresa fictícia criado para um concurso da Dell, cujo desafio era propor um negócio viável para o futuro. Desenvolvido individualmente em menos de quatro dias, com fluxo de doações integrado.',
+    highlights: [
+      'Projeto completo entregue em menos de 4 dias, solo',
+      'Funcionalidade de doações',
+      'Front-end em React com back-end em Prisma + MySQL',
+    ],
     status: 'live',
-    tech: ['react', 'vite', 'mysql', 'prisma', 'typescript', 'css', 'python'],
-    url: 'https://zuuunostore.vercel.app/',
+    tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'tailwindcss'],
+    url: 'https://opera-rio.vercel.app/',
+  },
+  {
+    title: 'Pipizza',
+    year: '2023 — 2025',
+    kind: 'Site de pizzaria · Carrinho de compras',
+    description:
+      'Primeiro projeto desenvolvido com padrão profissional, usando apenas HTML, CSS e JavaScript puros. Criado em 2023 e revisitado em 2025 para receber um carrinho de compras funcional (sem checkout).',
+    highlights: [
+      'Sem frameworks: HTML, CSS e JavaScript puros',
+      'Carrinho de compras adicionado em 2025',
+      'Base do meu estudo de layout e interação',
+    ],
+    status: 'live',
+    tech: ['html', 'css', 'javascript'],
+    url: 'https://pipizza.vercel.app/',
   },
 ]

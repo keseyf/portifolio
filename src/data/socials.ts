@@ -24,8 +24,8 @@ export const LINKEDIN_HANDLE = 'iwardean'
 
 // Perfil (página About)
 export const profile = {
-  name: 'iwardean, Felipe',
-  role: 'Developer, Analist & Designer',
+  name: 'PSY.FLPI',
+  role: 'Developer, Analyst & Designer — Felipe',
   email: 'felipedeev@gmail.com',
   // Coloque sua foto em public/avatar.jpg (se não existir, aparece um placeholder)
   avatar: '/avatar.jpg',

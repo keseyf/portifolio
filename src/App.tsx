@@ -1,7 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
-import { BlogProvider } from './BlogContext'
-import Blob from './components/Blob'
-import BlogPopup from './components/BlogPopup'
+import Backdrop from './components/Backdrop'
 import Cursor from './components/Cursor'
 import Layout from './components/Layout'
 import About from './pages/About'
@@ -11,8 +9,8 @@ import Videos from './pages/Videos'
 
 export default function App() {
   return (
-    <BlogProvider>
-      <Blob />
+    <>
+      <Backdrop />
       <Cursor />
       <Routes>
         <Route element={<Layout />}>
@@ -23,7 +21,6 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Route>
       </Routes>
-      <BlogPopup />
-    </BlogProvider>
+    </>
   )
 }

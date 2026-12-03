@@ -7,9 +7,9 @@ export default function Layout() {
   const isHome = pathname === '/'
 
   return (
-    <div className="relative z-10 flex min-h-screen flex-col">
+    <div className="shell">
       {!isHome && <Header />}
-      <main key={pathname} className="flex flex-1 flex-col animate-fade-up">
+      <main key={pathname}>
         <Outlet />
       </main>
       <Footer />
