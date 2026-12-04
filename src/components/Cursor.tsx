@@ -47,6 +47,7 @@ export default function Cursor() {
       ref={ref}
       aria-hidden
       className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0"
+      style={{ color: 'var(--ink)' }}
     >
       {/* cruz */}
       <svg
@@ -57,7 +58,7 @@ export default function Cursor() {
           hand ? 'rotate-45 scale-50 opacity-0' : 'opacity-100'
         }`}
       >
-        <path d="M12 1v22M1 12h22" stroke="#0b0000" strokeWidth="1.5" strokeLinecap="square" />
+        <path d="M12 1v22M1 12h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
       </svg>
       {/* mãozinha (a ponta do dedo fica na posição do mouse) */}
       <svg
@@ -65,7 +66,7 @@ export default function Cursor() {
         height="28"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#0b0000"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
