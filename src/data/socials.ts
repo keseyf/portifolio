@@ -8,10 +8,11 @@
 export const GITHUB_URL = 'https://github.com/keseyf'
 export const INSTAGRAM_URL = 'https://www.instagram.com/psy.flpi/'
 export const TWITTER_URL = 'https://x.com/seufilipi'
+export const LETTERBOXD_URL = 'https://letterboxd.com/deffectux/'
+export const LASTFM_URL = 'https://www.last.fm/pt/user/fyex86'
 export const YOUTUBE_URL = 'https://www.youtube.com/@fallhaha'
 export const TIKTOK_URL = 'https://www.tiktok.com/@iwardeann'
 export const DISCORD_URL = 'https://discord.gg/U2aq9GvG'
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/felipe-silva-b02919271?utm_source=share_via&utm_content=profile&utm_medium=member_android'
 
 // Handles exibidos embaixo do nome de cada rede
 export const GITHUB_HANDLE = '@keseyf'
@@ -20,7 +21,8 @@ export const TWITTER_HANDLE = '@seufilipi'
 export const YOUTUBE_HANDLE = '@fallhaha'
 export const TIKTOK_HANDLE = '@iwardeann'
 export const DISCORD_HANDLE = 'deffectusx#0001'
-export const LINKEDIN_HANDLE = 'iwardean'
+export const LETTERBOXD_HANDLE = '@deffectux'
+export const LASTFM_HANDLE = '@fyex86'
 
 // Perfil (página About)
 export const profile = {
@@ -40,11 +42,12 @@ export interface Social {
 export const socials: Social[] = [
   { name: 'GitHub', handle: GITHUB_HANDLE, url: GITHUB_URL },
   { name: 'Instagram', handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
-  { name: 'Twitter / X', handle: TWITTER_HANDLE, url: TWITTER_URL },
-  { name: 'YouTube', handle: YOUTUBE_HANDLE, url: YOUTUBE_URL },
   { name: 'TikTok', handle: TIKTOK_HANDLE, url: TIKTOK_URL },
+  { name: 'Twitter / X', handle: TWITTER_HANDLE, url: TWITTER_URL },
+  { name: 'Letterboxd', handle: LETTERBOXD_HANDLE, url: LETTERBOXD_URL },
+  { name: 'Last.fm', handle: LASTFM_HANDLE, url: LASTFM_URL },
+  { name: 'YouTube', handle: YOUTUBE_HANDLE, url: YOUTUBE_URL },
   { name: 'Discord', handle: DISCORD_HANDLE, url: DISCORD_URL },
-  { name: 'LinkedIn', handle: LINKEDIN_HANDLE, url: LINKEDIN_URL },
 ]
 
 
