@@ -6,7 +6,7 @@
 
 // Links (cole as URLs completas aqui)
 export const GITHUB_URL = 'https://github.com/keseyf'
-export const INSTAGRAM_URL = 'https://www.instagram.com/iwardean/'
+export const INSTAGRAM_URL = 'https://www.instagram.com/psy.flpi/'
 export const TWITTER_URL = 'https://x.com/seufilipi'
 export const YOUTUBE_URL = 'https://www.youtube.com/@fallhaha'
 export const TIKTOK_URL = 'https://www.tiktok.com/@iwardeann'
@@ -15,7 +15,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/felipe-silva-b02919271?
 
 // Handles exibidos embaixo do nome de cada rede
 export const GITHUB_HANDLE = '@keseyf'
-export const INSTAGRAM_HANDLE = '@iwardean'
+export const INSTAGRAM_HANDLE = '@psy.flpi'
 export const TWITTER_HANDLE = '@seufilipi'
 export const YOUTUBE_HANDLE = '@fallhaha'
 export const TIKTOK_HANDLE = '@iwardeann'
