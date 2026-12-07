@@ -12,7 +12,7 @@ export const LETTERBOXD_URL = 'https://letterboxd.com/deffectux/'
 export const LASTFM_URL = 'https://www.last.fm/pt/user/fyex86'
 export const YOUTUBE_URL = 'https://www.youtube.com/@fallhaha'
 export const TIKTOK_URL = 'https://www.tiktok.com/@iwardeann'
-export const DISCORD_URL = 'https://discord.gg/U2aq9GvG'
+export const DISCORD_URL = 'https://discord.com/users/1212928554246082651'
 
 // Handles exibidos embaixo do nome de cada rede
 export const GITHUB_HANDLE = '@keseyf'
