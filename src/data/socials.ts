@@ -20,7 +20,7 @@ export const INSTAGRAM_HANDLE = '@psy.flpi'
 export const TWITTER_HANDLE = '@seufilipi'
 export const YOUTUBE_HANDLE = '@fallhaha'
 export const TIKTOK_HANDLE = '@iwardeann'
-export const DISCORD_HANDLE = 'deffectusx#0001'
+export const DISCORD_HANDLE = 'psy.flpi'
 export const LETTERBOXD_HANDLE = '@deffectux'
 export const LASTFM_HANDLE = '@fyex86'
 
