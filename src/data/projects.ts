@@ -23,21 +23,21 @@ export interface Project {
 // Edite/adicione seus projetos aqui, na ordem em que devem aparecer.
 // Se tiver `url`, aparece o botão de acesso e o preview ao vivo.
 export const projects: Project[] = [
-  // {
-  //   title: 'Zuuuno Store',
-  //   year: '2025',
-  //   kind: 'E-commerce · Painel administrativo',
-  //   description:
-  //     'Plataforma de revenda de serviços para redes sociais, em produção. Inclui painel administrativo para gestão do catálogo e automações em Python que agilizam o cadastro de serviços e produtos e a atualização de preços.',
-  //   highlights: [
-  //     'Painel administrativo para gestão de produtos e serviços',
-  //     'Scripts em Python para cadastro em lote e atualização de preços',
-  //     'Aplicação em produção com banco MySQL via Prisma',
-  //   ],
-  //   status: 'live',
-  //   tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'css', 'python'],
-  //   url: 'https://zuuunostore.vercel.app/',
-  // },
+  {
+    title: 'PSYFETCH',
+    year: '2026',
+    kind: 'Ferramenta web · API de downloads',
+    description:
+      'Baixador de vídeos do TikTok, YouTube, Instagram e X a partir de um link, com interface inspirada em pôsteres de terror. A API própria em Fastify usa yt-dlp e ffmpeg, roda em Docker e não guarda os vídeos em banco de dados.',
+    highlights: [
+      'Prévia do vídeo e escolha de qualidade antes de baixar',
+      'API protegida por chave, com cooldown por IP e fila de processamento',
+      'Links temporários de download, sem expor a chave no navegador',
+    ],
+    status: 'live',
+    tech: ['react', 'vite', 'typescript', 'tailwindcss', 'fastify', 'docker'],
+    url: 'https://psyfetch.vercel.app/',
+  },
   // {
   //   title: 'Família Imports',
   //   year: '2025',
