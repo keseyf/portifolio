@@ -1,3 +1,4 @@
+import EmptyProjects from '../components/EmptyProjects'
 import ProjectPreview from '../components/ProjectPreview'
 import { projects, type Project } from '../data/projects'
 
@@ -65,20 +66,26 @@ export default function Projects() {
     <section className="page page--wide">
       <p className="t-label page-head__kicker">/ selected work</p>
       <h1 className="t-poster page-head__title">Projects</h1>
-      <p className="page-head__lead">
-        Aplicações web desenvolvidas de ponta a ponta, da interface ao banco de dados. Cada projeto abaixo está
-        no ar e pode ser visitado.
-      </p>
+      {projects.length === 0 ? (
+        <EmptyProjects />
+      ) : (
+        <>
+          <p className="page-head__lead">
+            Aplicações web desenvolvidas de ponta a ponta, da interface ao banco de dados. Cada projeto abaixo está
+            no ar e pode ser visitado.
+          </p>
 
-      <ol className="case-list">
-        {projects.map((p, i) => (
-          <Case key={p.title} project={p} index={i} />
-        ))}
-      </ol>
+          <ol className="case-list">
+            {projects.map((p, i) => (
+              <Case key={p.title} project={p} index={i} />
+            ))}
+          </ol>
 
-      <p className="t-label" style={{ marginTop: 40, textAlign: 'center' }}>
-        {projects.length} {projects.length === 1 ? 'projeto catalogado' : 'projetos catalogados'}
-      </p>
+          <p className="t-label" style={{ marginTop: 40, textAlign: 'center' }}>
+            {projects.length} {projects.length === 1 ? 'projeto catalogado' : 'projetos catalogados'}
+          </p>
+        </>
+      )}
     </section>
   )
 }

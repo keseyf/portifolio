@@ -1690,3 +1690,115 @@ html[data-theme='dark'] .poster.is-impact { animation-duration: 0.35s; }
   opacity: 0;
   animation: fade-in 1.2s ease both;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Card "sem projetos": o olho fechado da presença
+   ───────────────────────────────────────────────────────────── */
+
+.void {
+  position: relative;
+  max-width: 640px;
+  margin: 56px auto 0;
+  padding: 48px 32px 40px;
+  border: 3px solid var(--ink);
+  text-align: center;
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: 10px 10px 0 rgba(11, 0, 0, 0.22);
+  animation: pop-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.1) both, void-breathe 6s ease-in-out 0.7s infinite;
+}
+
+@keyframes void-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.void__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--ink);
+}
+.void__corner--tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+.void__corner--tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+.void__corner--bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+.void__corner--br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+.void__eye { width: min(260px, 70%); margin: 0 auto 26px; }
+.void__eye svg { display: block; width: 100%; overflow: visible; }
+
+.void__lid {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 120px 62px;
+  animation: lid-twitch 7s ease-in-out infinite;
+}
+
+.void__lashes path {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.void__lashes { transform-origin: 120px 62px; animation: lid-twitch 7s ease-in-out infinite; }
+
+/* a pálpebra treme e quase abre: só uma fresta vermelha, e fecha de novo */
+.void__iris { opacity: 0; animation: slit 7s ease-in-out infinite; }
+
+@keyframes lid-twitch {
+  0%, 52%, 70%, 100% { transform: scaleY(1); }
+  55% { transform: scaleY(0.92) translateY(-1px); }
+  58% { transform: scaleY(1.02); }
+  61% { transform: scaleY(0.8) translateY(-3px); }
+  64% { transform: scaleY(0.8) translateY(-3px); }
+  67% { transform: scaleY(1.04); }
+}
+
+@keyframes slit {
+  0%, 59% { opacity: 0; }
+  61%, 64% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+.void__tag { margin: 0; }
+
+.void__title {
+  margin: 12px 0 0;
+  font-size: clamp(44px, 10vw, 80px);
+  animation: glitch 4.2s steps(1) 2s infinite;
+}
+
+.void__text {
+  max-width: 440px;
+  margin: 20px auto 0;
+  font-family: var(--f-credit);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.void__whisper {
+  margin: 22px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+html[data-theme='dark'] .void {
+  border-color: var(--accent);
+  background: rgba(240, 26, 10, 0.04);
+  box-shadow: 10px 10px 0 rgba(240, 26, 10, 0.22);
+}
+html[data-theme='dark'] .void__corner { border-color: var(--accent); }
+html[data-theme='dark'] .void__lid,
+html[data-theme='dark'] .void__lashes path { stroke: var(--accent); }
+html[data-theme='dark'] .void__iris rect { fill: var(--accent); }
+html[data-theme='dark'] .void__title { color: var(--accent); }
+html[data-theme='dark'] .void__whisper { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .void { padding: 40px 20px 32px; box-shadow: 6px 6px 0 rgba(11, 0, 0, 0.22); }
+  .void__text { font-size: 16px; }
+}

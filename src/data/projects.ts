@@ -23,64 +23,64 @@ export interface Project {
 // Edite/adicione seus projetos aqui, na ordem em que devem aparecer.
 // Se tiver `url`, aparece o botão de acesso e o preview ao vivo.
 export const projects: Project[] = [
-  {
-    title: 'Zuuuno Store',
-    year: '2025',
-    kind: 'E-commerce · Painel administrativo',
-    description:
-      'Plataforma de revenda de serviços para redes sociais, em produção. Inclui painel administrativo para gestão do catálogo e automações em Python que agilizam o cadastro de serviços e produtos e a atualização de preços.',
-    highlights: [
-      'Painel administrativo para gestão de produtos e serviços',
-      'Scripts em Python para cadastro em lote e atualização de preços',
-      'Aplicação em produção com banco MySQL via Prisma',
-    ],
-    status: 'live',
-    tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'css', 'python'],
-    url: 'https://zuuunostore.vercel.app/',
-  },
-  {
-    title: 'Família Imports',
-    year: '2025',
-    kind: 'Loja de vestuário · Gestão de pedidos',
-    description:
-      'Aplicação de vendas de roupas com painel administrativo completo, cobrindo todo o ciclo de pedidos e produtos: criação, edição e exclusão, com dados persistidos em banco relacional.',
-    highlights: [
-      'CRUD completo de produtos e pedidos',
-      'Área administrativa separada da vitrine',
-      'Stack tipada de ponta a ponta com TypeScript e Prisma',
-    ],
-    status: 'live',
-    tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'tailwindcss'],
-    url: 'https://familiaimports.vercel.app/',
-  },
-  {
-    title: 'Ópera Rio',
-    year: '2025',
-    kind: 'Concurso Dell · Empresa fictícia',
-    description:
-      'Site institucional de uma empresa fictícia criado para um concurso da Dell, cujo desafio era propor um negócio viável para o futuro. Desenvolvido individualmente em menos de quatro dias, com fluxo de doações integrado.',
-    highlights: [
-      'Projeto completo entregue em menos de 4 dias, solo',
-      'Funcionalidade de doações',
-      'Front-end em React com back-end em Prisma + MySQL',
-    ],
-    status: 'live',
-    tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'tailwindcss'],
-    url: 'https://opera-rio.vercel.app/',
-  },
-  {
-    title: 'Pipizza',
-    year: '2023 — 2025',
-    kind: 'Site de pizzaria · Carrinho de compras',
-    description:
-      'Primeiro projeto desenvolvido com padrão profissional, usando apenas HTML, CSS e JavaScript puros. Criado em 2023 e revisitado em 2025 para receber um carrinho de compras funcional (sem checkout).',
-    highlights: [
-      'Sem frameworks: HTML, CSS e JavaScript puros',
-      'Carrinho de compras adicionado em 2025',
-      'Base do meu estudo de layout e interação',
-    ],
-    status: 'live',
-    tech: ['html', 'css', 'javascript'],
-    url: 'https://pipizza.vercel.app/',
-  },
+  // {
+  //   title: 'Zuuuno Store',
+  //   year: '2025',
+  //   kind: 'E-commerce · Painel administrativo',
+  //   description:
+  //     'Plataforma de revenda de serviços para redes sociais, em produção. Inclui painel administrativo para gestão do catálogo e automações em Python que agilizam o cadastro de serviços e produtos e a atualização de preços.',
+  //   highlights: [
+  //     'Painel administrativo para gestão de produtos e serviços',
+  //     'Scripts em Python para cadastro em lote e atualização de preços',
+  //     'Aplicação em produção com banco MySQL via Prisma',
+  //   ],
+  //   status: 'live',
+  //   tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'css', 'python'],
+  //   url: 'https://zuuunostore.vercel.app/',
+  // },
+  // {
+  //   title: 'Família Imports',
+  //   year: '2025',
+  //   kind: 'Loja de vestuário · Gestão de pedidos',
+  //   description:
+  //     'Aplicação de vendas de roupas com painel administrativo completo, cobrindo todo o ciclo de pedidos e produtos: criação, edição e exclusão, com dados persistidos em banco relacional.',
+  //   highlights: [
+  //     'CRUD completo de produtos e pedidos',
+  //     'Área administrativa separada da vitrine',
+  //     'Stack tipada de ponta a ponta com TypeScript e Prisma',
+  //   ],
+  //   status: 'live',
+  //   tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'tailwindcss'],
+  //   url: 'https://familiaimports.vercel.app/',
+  // },
+  // {
+  //   title: 'Ópera Rio',
+  //   year: '2025',
+  //   kind: 'Concurso Dell · Empresa fictícia',
+  //   description:
+  //     'Site institucional de uma empresa fictícia criado para um concurso da Dell, cujo desafio era propor um negócio viável para o futuro. Desenvolvido individualmente em menos de quatro dias, com fluxo de doações integrado.',
+  //   highlights: [
+  //     'Projeto completo entregue em menos de 4 dias, solo',
+  //     'Funcionalidade de doações',
+  //     'Front-end em React com back-end em Prisma + MySQL',
+  //   ],
+  //   status: 'live',
+  //   tech: ['react', 'vite', 'typescript', 'mysql', 'prisma', 'tailwindcss'],
+  //   url: 'https://opera-rio.vercel.app/',
+  // },
+  // {
+  //   title: 'Pipizza',
+  //   year: '2023 — 2025',
+  //   kind: 'Site de pizzaria · Carrinho de compras',
+  //   description:
+  //     'Primeiro projeto desenvolvido com padrão profissional, usando apenas HTML, CSS e JavaScript puros. Criado em 2023 e revisitado em 2025 para receber um carrinho de compras funcional (sem checkout).',
+  //   highlights: [
+  //     'Sem frameworks: HTML, CSS e JavaScript puros',
+  //     'Carrinho de compras adicionado em 2025',
+  //     'Base do meu estudo de layout e interação',
+  //   ],
+  //   status: 'live',
+  //   tech: ['html', 'css', 'javascript'],
+  //   url: 'https://pipizza.vercel.app/',
+  // },
 ]
