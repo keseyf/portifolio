@@ -33,7 +33,6 @@ export default function Home() {
         “Every project has a body count
         <br />
         of bugs nobody will ever find.”
-        <small>— the developer</small>
       </p>
 
       <div {...before(300, 'poster__billing t-credit')}>
