@@ -26,13 +26,13 @@ export const projects: Project[] = [
   {
     title: 'PSYFETCH',
     year: '2026',
-    kind: 'Ferramenta web · API de downloads',
+    kind: 'Ferramentas web · Vídeos e PDF',
     description:
-      'Baixador de vídeos do TikTok, YouTube, Instagram e X a partir de um link, com interface inspirada em pôsteres de terror. A API própria em Fastify usa yt-dlp e ffmpeg, roda em Docker e não guarda os vídeos em banco de dados.',
+      'Caixa de ferramentas com visual de pôster de terror: baixa vídeos do TikTok, YouTube, Instagram e X a partir de um link e transforma fotos em PDF direto no navegador. A API própria em Fastify usa yt-dlp e ffmpeg, roda em Docker e não usa banco de dados.',
     highlights: [
       'Prévia do vídeo e escolha de qualidade antes de baixar',
-      'API protegida por chave, com cooldown por IP e fila de processamento',
-      'Links temporários de download, sem expor a chave no navegador',
+      'Foto para PDF com reordenação e rotação, sem enviar as imagens a servidores',
+      'API protegida por chave, com cooldown por IP e links temporários de download',
     ],
     status: 'live',
     tech: ['react', 'vite', 'typescript', 'tailwindcss', 'fastify', 'docker'],
